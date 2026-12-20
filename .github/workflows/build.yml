@@ -15,6 +15,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Use my server address
+        run: |
+          sed -i 's/43\.155\.11\.190/166.1.144.244/g' TMessagesProj/jni/tgnet/ConnectionsManager.cpp
+          grep -n "166.1.144.244" TMessagesProj/jni/tgnet/ConnectionsManager.cpp
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
