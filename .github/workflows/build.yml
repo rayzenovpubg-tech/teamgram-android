@@ -1,0 +1,36 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Gradle task
+        default: ":TMessagesProj_App:assembleAfatDebug"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Show available tasks
+        run: |
+          chmod +x gradlew
+          ./gradlew :TMessagesProj_App:tasks --all | grep -i assemble || true
+
+      - name: Build
+        run: ./gradlew ${{ inputs.task }} --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: "**/build/outputs/apk/**/*.apk"
