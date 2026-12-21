@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">Лолифраг</string>
-<string name="AppNameBeta">Лолифраг</string>
+    <string name="AppName">Teamgram</string>
+<string name="AppNameBeta">Teamgram</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>
